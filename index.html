@@ -15,7 +15,7 @@ const e=document.getElementById('e'),b=document.getElementById('b');
 async function go(pw,quiet){b.disabled=true;b.textContent='Unlocking…';let h;
  try{if(!(window.crypto&&crypto.subtle))throw new Error('nosub');h=await open(pw)}
  catch(x){b.disabled=false;b.textContent='Unlock';try{sessionStorage.removeItem(K)}catch(_){}
-  if(!quiet)e.textContent=x.message==='nosub'?'This browser blocked decryption (the page must be opened over https).':'Incorrect password.';return false}
+  if(!quiet)e.textContent=x.message==='nosub'?'This browser blocked decryption (the page must be opened over https).':'Hold the L! Try again.';return false}
  try{sessionStorage.setItem(K,pw)}catch(_){}
  try{show(h)}catch(x){b.disabled=false;b.textContent='Unlock';e.textContent='Unlocked, but the page failed to display: '+x.message}return true}
 document.getElementById('f').onsubmit=ev=>{ev.preventDefault();e.textContent='';go(document.getElementById('p').value.trim())};
